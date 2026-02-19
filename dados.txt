@@ -1,0 +1,7 @@
+// ==========================================
+// dados.txt
+// Arquivo responsável por armazenar
+// permanentemente os produtos cadastrados.
+// Cada linha representa um produto no formato:
+// TIPO;Nome;Preco;ValorExtra
+// ==========================================
