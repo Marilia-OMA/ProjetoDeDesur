@@ -71,6 +71,6 @@ class Produto{
             arq << getTipo() << " " << nome << " " << preco << " " << quantidade << " " << categoria.getNome() << " ";
         } // aqui ele escreve os dados no dados txt por isso usa "arq" q criamos ao inves do cout
 
-        virtual ~Produto() {} // destrutor já q estamos usando ponteiro para evitar vazamento de memória ;)
+        virtual ~Produto() {} // destrutor, já q estamos usando ponteiro para evitar vazamento de memória ;)
 
 };
