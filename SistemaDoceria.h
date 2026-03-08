@@ -137,7 +137,7 @@ class SistemaDoceria{
                 float p;
                 int q;
                 cout << "\n-- Alterando dados de: "<< produtos[i]->getNome()<< " --\n";
-                cout << "\n Novo Preço: ";
+                cout << "\nNovo Preço: ";
                 cin >> p;
                 cout << "Nova Quantidade: ";
                 cin >> q;
