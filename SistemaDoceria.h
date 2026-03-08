@@ -17,7 +17,7 @@ class SistemaDoceria{
     private:
         vector <Produto*> produtos; // vetor que armazena todos os produtos
     public:
-        string minusculo(string s){
+        string minusculo(string s){ //função para transformar em minúsculo
             for(char &c : s){
                 c = tolower(c);
             }
