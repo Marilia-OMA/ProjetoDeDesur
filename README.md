@@ -84,6 +84,8 @@ classDiagram
 ```bash
 g++ main.cpp -o doceria
 ./doceria
+```
+
 
 
 
