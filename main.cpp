@@ -17,7 +17,7 @@ int main(){
         cout << "\n====== MENU ======\n";
         cout << "1. Inserir\n";
         cout << "2. Listar todos\n";
-        cout << "3. Exibir um (pesquisar por nome\n";
+        cout << "3. Exibir um (pesquisar por nome)\n";
         cout << "4. Alterar (pesquisar por nome)\n";
         cout << "5. Remover (pesquisar por nome)\n";
         cout << "6. Exibir Relatorio\n";
