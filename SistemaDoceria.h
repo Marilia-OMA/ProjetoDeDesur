@@ -161,7 +161,7 @@ class SistemaDoceria{
                     if (docePtr != nullptr){
                         string novoTipo;
                         bool novoDiet;
-                        cout << "Novo diet? (1 para sim, 0 para não)";
+                        cout << "Novo diet? (1 para sim, 0 para não): ";
                         cin >> novoDiet;
                         cout << "Novo tipo do doce: ";
                         cin.ignore();
