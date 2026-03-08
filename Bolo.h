@@ -45,6 +45,6 @@ class Bolo : public Produto { //herda da superclasse Produto
 
         void salvarDados(ofstream& arq) override{
             Produto::salvarDados(arq);
-            arq << SaborBolo << " " << PesoBolo << endl;
+            arq << SaborBolo << ";" << PesoBolo << endl;
         }
 };

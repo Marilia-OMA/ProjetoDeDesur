@@ -66,11 +66,11 @@ class Produto{
             return "Produto";
         } // retornar a classe q estamos usando
         
-        virtual void salvarDados(ofstream& arq){ /*o "&" indica a posição do arquivo (passagem por referencia),
+        virtual void salvarDados(ofstream& arq) {/*o "&" indica a posição do arquivo (passagem por referencia),
             se não usassemos ele criaria uma cópia do arquivo)*/
-            arq << getTipo() << " " << nome << " " << preco << " " << quantidade << " " << categoria.getNome() << " ";
-        } // aqui ele escreve os dados no dados txt por isso usa "arq" q criamos ao inves do cout
-
+            arq << getTipo() << ";" << nome << ";" << preco << ";" << quantidade << ";" << categoria.getNome() << ";";
+            // aqui ele escreve os dados no dados txt por isso usa "arq" q criamos ao inves do cout
+        }
         virtual ~Produto() {} // destrutor, já q estamos usando ponteiro para evitar vazamento de memória ;)
 
 };
