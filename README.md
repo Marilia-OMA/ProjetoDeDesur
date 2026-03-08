@@ -11,6 +11,51 @@ Projeto de CRUD em C++ para gerenciamento de estoque, desenvolvido para a discip
 * ⚙️ **CRUD:** Operações de inserir, listar, pesquisar, alterar e remover itens.
 * 💾 **Arquivos:** Leitura e gravação de dados (`dados.txt`) usando a biblioteca `fstream`.
 
+classDiagram
+    class Categoria {
+        -string nome
+    }
+
+    class Produto {
+        #string nome
+        #float preco
+        #int quantidade
+        #Categoria categoria
+        +exibir()*
+        +salvar()*
+    }
+
+    class Bolo {
+        -float peso
+        +exibir()
+        +salvar()
+    }
+
+    class Doce {
+        -bool diet
+        -string sabor
+        +exibir()
+        +salvar()
+    }
+
+    class SistemaDoceria {
+        -vector~Produto*~ estoque
+        +inserir()
+        +listar()
+        +pesquisar()
+        +alterar()
+        +remover()
+        +relatorio()
+        +salvarDados()
+        +carregarDados()
+    }
+
+    %% Relacionamentos
+    Produto *-- Categoria : Composição
+    Produto <|-- Bolo : Herança
+    Produto <|-- Doce : Herança
+    SistemaDoceria o-- Produto : Agregação (Gerencia)
+
 ## 🛠️ Funcionalidades
 * ➕ **Inserir**
 * 📋 **Listar todos**
@@ -25,4 +70,5 @@ Projeto de CRUD em C++ para gerenciamento de estoque, desenvolvido para a discip
 ```bash
 g++ main.cpp -o doceria
 ./doceria
+
 
