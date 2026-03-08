@@ -17,6 +17,7 @@ Projeto de CRUD em C++ para gerenciamento de estoque, desenvolvido para a discip
 classDiagram
     class Categoria {
         -string nome
+        +getNome() string
     }
 
     class Produto {
@@ -24,33 +25,42 @@ classDiagram
         #float preco
         #int quantidade
         #Categoria categoria
-        +exibir()*
-        +salvar()*
+        +exibir()* void
+        +getTipo()* string
+        +salvarDados(ofstream&)* void
     }
 
     class Bolo {
-        -float peso
-        +exibir()
-        +salvar()
+        -string SaborBolo
+        -double PesoBolo
+        +getSaborBolo() string
+        +getPesoBolo() double
+        +exibir() void
+        +getTipo() string
+        +salvarDados(ofstream&) void
     }
 
     class Doce {
-        -bool diet
-        -string sabor
-        +exibir()
-        +salvar()
+        -string TipoDeDoce
+        -bool IfDiet
+        +getTipoDeDoce() string
+        +getIfDiet() bool
+        +exibir() void
+        +getTipo() string
+        +salvarDados(ofstream&) void
     }
 
     class SistemaDoceria {
-        -vector~Produto*~ estoque
-        +inserir()
-        +listar()
-        +pesquisar()
-        +alterar()
-        +remover()
-        +relatorio()
-        +salvarDados()
-        +carregarDados()
+        -vector~Produto*~ produtos
+        +pesquisar(string nome) int
+        +inserir() void
+        +listar() void
+        +exibirUm() void
+        +alterar() void
+        +remover() void
+        +relatorio() void
+        +salvar() void
+        +carregar() void
     }
 
     %% Relacionamentos
@@ -74,6 +84,7 @@ classDiagram
 ```bash
 g++ main.cpp -o doceria
 ./doceria
+
 
 
 
