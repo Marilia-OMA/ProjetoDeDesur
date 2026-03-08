@@ -1,0 +1,4 @@
+Doce;dindin gourmet;9;10;praia;0;Gelado
+Doce;banana split;24;10;gelado;0;sorvete
+Bolo;bolo de pote;9;10;sobremesa;ninho com nutella;0
+Bolo;torta gourmet;49;10;sobremesa;lim∆o;2

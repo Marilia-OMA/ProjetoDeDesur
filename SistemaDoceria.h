@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include <locale>
 #include "Produto.h"
 #include "Bolo.h"
 #include "Categoria.h"
@@ -46,7 +47,7 @@ class SistemaDoceria{
 
         void inserir(){
             int tipo;
-            cout << "1 - Bolo\n2- Doce\nEscolha: ";
+            cout << "1 - Bolo\n2 - Doce\nEscolha: ";
             cin >> tipo;
 
             string nome, categoriaNome, entrada;
@@ -83,7 +84,7 @@ class SistemaDoceria{
             if (tipo == 1){
                 string sabor;
                 cout <<  "Sabor: ";
-                cin.ignore();
+                //cin.ignore();
                 getline(cin, sabor);
                 cout << "Peso(em kg): ";
                 cin >> peso;
@@ -158,10 +159,15 @@ class SistemaDoceria{
                 }else {
                     Doce* docePtr = dynamic_cast<Doce*>(produtos[i]);
                     if (docePtr != nullptr){
+                        string novoTipo;
                         bool novoDiet;
                         cout << "Novo diet? (1 para sim, 0 para não)";
                         cin >> novoDiet;
+                        cout << "Novo tipo do doce: ";
+                        cin.ignore();
+                        getline(cin, novoTipo);
                         docePtr->setIfDiet(novoDiet);
+                        docePtr->setTipoDeDoce(novoTipo);
                     }
                 }
                 cout << "Produto alterado com sucesso!\n";
@@ -237,8 +243,8 @@ class SistemaDoceria{
                     produtos.push_back(new Bolo(nome, preco, qtd, cat, sabor, peso));
                 } else if(tipo == "Doce"){
                     string tempDiet, tipoDoce;
-                    getline(arq, tipoDoce, ';');
-                    getline(arq, tempDiet);
+                    getline(arq, tempDiet, ';');
+                    getline(arq, tipoDoce);
 
                     bool diet = stoi(tempDiet);
                     produtos.push_back(new Doce(nome, preco, qtd, cat, tipoDoce, diet));

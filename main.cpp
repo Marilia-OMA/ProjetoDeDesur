@@ -1,9 +1,14 @@
 #include <iostream>
+#include <windows.h>
 #include "SistemaDoceria.h"
 
 using namespace std;
 
 int main(){
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Portuguese");
+
     SistemaDoceria sistema;
 
     sistema.carregar();
@@ -21,6 +26,13 @@ int main(){
         cout << "7. Sair\n";
         cout << "Escolha: ";
         cin >> op;
+
+        if (cin.fail()) { //para caso alguém digitar letra ou palavra
+            cin.clear(); 
+            cin.ignore(10000, '\n'); 
+            cout << "Entrada invalida! Por favor, digite um numero.\n";
+            continue; 
+        }
 
         switch (op){
             case 1: sistema.inserir(); break;

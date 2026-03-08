@@ -50,6 +50,6 @@ class Doce : public Produto {
 
         void salvarDados(ofstream& arq) override {
             Produto::salvarDados(arq);
-            arq << IfDiet << endl; 
+            arq << IfDiet << ";" << TipoDeDoce << endl; 
         }
     };
