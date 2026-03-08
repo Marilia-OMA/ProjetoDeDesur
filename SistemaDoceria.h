@@ -35,8 +35,12 @@ class SistemaDoceria{
                 // Usuário escolhe qual dos produtos deseja selecionar e retorna o indice escolhido
                 int escolha;
                 cout << "Digite o indice do produto que deseja selecionar: ";
-                cin>> escolha;
-                return escolha;
+                cin >> escolha;
+                if(escolha >= 0 && escolha < produtos.size()){
+                    return escolha;
+                }else{
+                    return -1;
+                }
             } 
         }
 
@@ -110,7 +114,8 @@ class SistemaDoceria{
         void exibirUm(){
             string nome ;
             cout << "Digite o nome para pesquisar: ";
-            cin >> nome;
+            cin.ignore();
+            getline(cin, nome);
             int i = pesquisar(nome);
             if (i != -1 && i < produtos.size()){
                 cout << "\n--- Produto Encontrado ---\n";
@@ -147,6 +152,7 @@ class SistemaDoceria{
                     getline(cin, novoSabor);
 
                     cout << "Novo peso(em kg): ";
+                    cin >> novoPeso;
                     boloPtr->setSaborBolo(novoSabor);
                     boloPtr->setPesoBolo(novoPeso);
                 }else {
@@ -155,13 +161,93 @@ class SistemaDoceria{
                         bool novoDiet;
                         cout << "Novo diet? (1 para sim, 0 para não)";
                         cin >> novoDiet;
-                        
+                        docePtr->setIfDiet(novoDiet);
                     }
                 }
+                cout << "Produto alterado com sucesso!\n";
+            }else{
+                cout << "Operação cancelada ou produto não encontrado.\n";
             }
+        }
+        void remover(){
+            string nome;
+            cout << "Nome para remover: ";
+            cin.ignore();
+            getline(cin, nome);
+            int i = pesquisar(nome);
+            if (i != -1 && i < produtos.size()){
+                delete produtos[i];
+                produtos.erase(produtos.begin() + i);
+                cout << "Removido com sucesso!\n";
+            } else {
+                cout << "Produto não encontrado ou indice invalido.\n";
+            }
+        }
+        void relatorio(){
+            cout << "\n=== RELATORIO DE ESTOQUE ===\n";
+            cout << "Total de tipos de produtos cadastrados: "<< produtos.size()<<"\n";
+
+            int totalItens = 0;
+            float valorTotalEstoque = 0.0;
+
+            for(auto p : produtos){
+                totalItens += p->getQuantidade();
+                valorTotalEstoque += (p->getPreco() * p->getQuantidade());
+            }
+            cout << "Total de itens fisicos no estoque: "<< totalItens<<"\n";
+            cout << "Valor financeiro total do estoque: "<< valorTotalEstoque<<"\n";
+            cout << "==============================\n"; 
+        }
+        void salvar(){
+            ofstream arq("dados.txt");
+            if(arq.is_open()){
+                for(auto p : produtos){
+                    p->salvarDados(arq);
+                }
+                arq.close();
+                cout << "Dados salvos com sucesso!\n";
+            }
+        }
+        void carregar(){
+            ifstream arq("dados.txt");
+            if(!arq.is_open()){
+                cout << "Nenhum arquivo de dados encontrado. Iniciando sistema vazio.\n";
+                return;
+            }
+            string tipo, nome, catNome;
+            string tempPreco, tempQtd;
+            bool diet;
+            
+            while(getline(arq, tipo, ';')){
+                getline(arq, nome, ';');
+                getline(arq, tempPreco, ';');
+                getline(arq, tempQtd, ';');
+                getline(arq, catNome, ';');
+
+                float preco = stof(tempPreco);
+                int qtd = stoi(tempQtd);
+                Categoria cat(catNome);
+
+                if (tipo == "Bolo"){
+                    string sabor, tempPeso;
+                    getline(arq, sabor, ';');
+                    getline(arq, tempPeso);
+
+                    float peso = stof(tempPeso);
+                    produtos.push_back(new Bolo(nome, preco, qtd, cat, sabor, peso));
+                } else if(tipo == "Doce"){
+                    string tempDiet, tipoDoce;
+                    getline(arq, tipoDoce, ';');
+                    getline(arq, tempDiet);
+
+                    bool diet = stoi(tempDiet);
+                    produtos.push_back(new Doce(nome, preco, qtd, cat, tipoDoce, diet));
+                }
+            }
+            arq.close();
+            cout << "Dados carregados com sucesso!\n";
         }
 
 };
-
 
 #endif
